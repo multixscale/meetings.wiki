@@ -1,7 +1,7 @@
 # MultiXscale planning meeting 2022-11-21
 
-Joining: Caspar, Satish, Kenneth, Ewald, Alan, Elisabeth, Susana, Xavier, Bob
-Excused: Thomas, Henk-Jan
+* Joining: Caspar, Satish, Kenneth, Ewald, Alan, Elisabeth, Susana, Xavier, Bob
+* Excused: Thomas, Henk-Jan
 
 ## Notes
 
