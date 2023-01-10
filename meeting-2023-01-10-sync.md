@@ -1,4 +1,4 @@
-## Sync meeting 2023-01-10
+# Sync meeting 2023-01-10
 
 attending: Kenneth, Satish, Alan, Thomas, Ewald, Elisabeth, Bob, Xavier, Susana
 excused: Caspar, Henk-Jan
