@@ -1,7 +1,8 @@
 # Sync meeting 2023-01-10
 
-attending: Kenneth, Satish, Alan, Thomas, Ewald, Elisabeth, Bob, Xavier, Susana
-excused: Caspar, Henk-Jan
+Attending: Kenneth, Satish, Alan, Thomas, Ewald, Elisabeth, Bob, Xavier, Susana
+
+Excused: Caspar, Henk-Jan
 
 - MXS kickoff meeting is being planned by NIC
     - end of March?
