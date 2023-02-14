@@ -8,7 +8,6 @@ Excused:
     - 
 - First deliverables due
     - diss. + comm. plan (HPCNow!) - due in M3
-        - 
     - other deliverables are responsibility by NIC (proj. mgmt stuff)
         - Project Management methods and tools (M3)
         - Data management plan (M6)
@@ -42,6 +41,7 @@ Excused:
             - problem reports (X doesn't work)
             - discriminate between supporting partners & others (auto-reply in issues that they'll be handled best effort)
         - take long-term sustainability in mind from the start?
+- 
 - Revisit cross-WP milestones
     - example is software requires for WP 2-4
 - one page poster for EuroHPC summit week (March 20-23)
