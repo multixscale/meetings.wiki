@@ -4,45 +4,76 @@ Attending:
 
 Excused: 
 
-- MXS kickoff meeting is being planned by NIC
-    - 
-- First deliverables due
-    - diss. + comm. plan (HPCNow!) - due in M3
-    - other deliverables are responsibility by NIC (proj. mgmt stuff)
-        - Project Management methods and tools (M3)
-        - Data management plan (M6)
-        - Collaboration plan (M6)
-- WP1 status (lead: SURF)
-    - T1.1 (D1.1 - M12?) Providing a stable, optimized, shared scientific software stack with support for established system architectures
-    - cfr. https://github.com/EESSI/meetings/blob/main/meetings/EESSI_meeting_20230105.pdf
-    - planning to kickstart new EESSI pilot version soon
-    - RUG is looking dedicated hardware for new Stratum-0, will be used for new CVMFS repos under eessi.io domain
-        - we can already start using eessi.io on current Stratum-0 for next pilot version
-        - dedicated hardware mostly motivated by having secure setup (whitelist signing with yubi key)
-        - funding is there in MXS for the hardware ($10k)
-        - we need to figure naming scheme for repositories in eessi.io (devel, unstable, ...)
-- WP5 status (lead: UGent)
+- general MXS topics
+    - kickoff meeting (23-24 March)
+        - executive board meeting was postponed (to Fri 17 Feb)
+        - agenda/start time unclear
+        - Ljubljana is difficult to get to from some places
+            - airport in Trieste is a good option, bus service to Ljubljana
+        - Alan will try and get an all-hands online meeting early March
+        - opportunity to let new project manager at NIC introduce themselves
+        - curious out hiring process, who's actually working on the project
+        - intro presentation on EESSI, incl. demo (ideally using one of key apps in MXS)
+    - no website yet, responsibility of NIC
+    - poster at EuroHPC summit week
+        - Alan submitted a poster
+        - Thomas volunteered to present poster, Elisabeth will be there too (also for other project)
+        - other "marketing" material? stickers, postcard, ...
+    - how many people should attend per partner?
+        - available budget in the project is quite limited
+    - will remote attendance be possible?
+        - Alan could facilitate that with his gear
+    - ISC'23?
+        - Elisabeth will attend (doitnow will have a booth, maybe do some EESSI promotion there)
+        - attend RISC-V workshop
+        - talks at AWS/Azure booths
+- WP1: status update
+    - lead: SURF
+    - **highlights:**
+        - Created separate test-suite repo, ingested the version of GROMACS ReFrame test that was [there](https://github.com/EESSI/test-suite)
+        - Expand on the GROMACS test to make this a blueprint for other tests (see [this PR](https://github.com/EESSI/test-suite/pull/11))
+    - T1.3 Design and creation of a software test suite and facilitating CI for software developers
+        - Actively involved: Sam (VUB), Caspar, Satish, Kenneth
+        - Meetings
+            - Thu, 9 Feb 2023, discussed status, how to progress
+- WP5: status update
+    - lead: UGent
+    - **highlights:**
+        - first software package built by bot added to EESSI/2021.12 [see EESSI/software-layer PR210](https://github.com/EESSI/software-layer/pull/210)
+        - facilitate building of compatibility-layer by bot [PR#163](https://github.com/EESSI/compatibility-layer/pull/163)
+        - unified script to use EESSI [PR#216](https://github.com/EESSI/software-layer/pull/216)
     - T5.3 (D5.1 - M12) Facilitating community contributions to the central software stack
-        - actively involved: Thomas (UiB), Kenneth (UGent), Bob (RUG)
-        - 1st meeting Thu, 5 Jan 2023; next meetings: bi-weekly from 17 Jan 2023, 09:00 CET
-        - discussed status of [EESSI bot](https://github.com/EESSI/eessi-bot-software-layer.git)
-        - agreed on next steps, assigned tasks
-        - first goal is to make bot good enough so we can actually "expose" contributors to it
-        - we definitely intend to use the bot to build next (pilot) version software layer
-    - D5.2 support portal (due M12), for T5.1
-        - TODO for UGent
-        - which alternatives to compare?
-            - JIRA, GitHub, ...
-        - aspects
-            - openess of discussion, solution
-            - being able to archive in case we need to move to another platform (actually evaluate this)
-        - scope of support
-            - installation requests
-            - problem reports (X doesn't work)
-            - discriminate between supporting partners & others (auto-reply in issues that they'll be handled best effort)
-        - take long-term sustainability in mind from the start?
-- 
-- Revisit cross-WP milestones
-    - example is software requires for WP 2-4
-- one page poster for EuroHPC summit week (March 20-23)
-    - 
+        - actively involved: Thomas, Jonas (UiB), Kenneth (UGent), Bob (RUG)
+        - semi-weekly status meetings, tuesdays (17/01, 31/01, 14/02)
+            - ~10 PRs merged: improvements, bug fixes, unit tests, improved interplay with software-layer, 1st version of `eessi_container.sh`
+            - ongoing work: documentation and improved `eessi_container.sh`, `bot/build.sh` for software-layer
+            - bot in use for EESSI (on AWS cluster, KH & TR) and NESSI (on 4+1 clusters, 5 users); bot can build for different EESSI-like repositories in parallel
+        - additional "working" meetings
+            - Thu, 19 Jan 2023: let bot build anything that provides a `bot/build.sh` script
+            - Wed, 8 Feb 2023: [PR#216](https://github.com/EESSI/software-layer/pull/216) `eessi_container.sh`
+            - Fri, 10 Feb 2023: [PR#216](https://github.com/EESSI/software-layer/pull/216) & documentation
+        - some brainstorming on how to build a larger software stack, Tue, 24 Jan 2023
+        - notes available https://github.com/multixscale/meetings/wiki/sync-meetings-bot-T5.3
+    - discussion
+        - handling of holes (package cannot be build for a specific target arch)
+            - how to inform users?
+        - updates of what has been ingested
+            - currently manually; could be automated (bot overview ... related to [PR#129](https://github.com/EESSI/eessi-bot-software-layer/pull/129))
+    - deliverable on this (due M12)
+        - too much of a moving target right now
+        - could start working on this Sept/Oct'23
+        - overview of what was implemented, what still needs to be done
+        - also a publication?
+        - keep it rather short pointing to PRs, documentation, etc.
+        - nice image of the workflow
+    - build container
+        - issues with kernel version? should we use the oldest kernel available
+    - does apptainer rely on certain kernel or enabled features in the kernel?
+    - T5.1 (lead UGent)
+        - support portal
+        - ask around what people are using
+        - figure out requirements + workflow
+    - apps to include for WP2/3/4 (due M12)
+        - OpenFOAM, LAMMPS, ESPRESSO, walBerLa, load balancing lib (ALL)
+- WP7: status update
+    - only a quick meeting with Matej & co
