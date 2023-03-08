@@ -47,7 +47,7 @@ used for filtering (in issue list, project board)
 - [ ] Create milestones M3/M6/M9/M12/... + assign each issue to a milestone (Caspar)
     - WP1 (Caspar)
     - WP5 (Kenneth)
-- [ ] Set software target end dates for all issues
+- [ ] Set soft target end dates for all issues
     - for issues that do not have a clear deadline, use end date of task
     - WP1 (Caspar)
     - WP5 (Kenneth)
