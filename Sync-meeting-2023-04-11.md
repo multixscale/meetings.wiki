@@ -18,8 +18,9 @@
                     - Christian (container expert)
                     - Bart Oldeman (ComputeCanada)
                     - maybe try with `$LD_VERBOSE`
-            - adding ESpresso to EESSI (https://github.com/multixscale/planning/issues/53)
-            - adding 
+            - adding ESPResSo to EESSI (https://github.com/multixscale/planning/issues/53)
+            - adding waLBerla to EESSI (https://github.com/multixscale/planning/issues/55)
+              - on hold until ESPResSo is done
         - [RUG] T1.2 Extending support (starts M9, due M30)
         - [SURF] T1.3 Test suite - due M12+M24
             - blueprint test is basically done, using GROMACS - see https://github.com/multixscale/planning/issues/16
