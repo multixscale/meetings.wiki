@@ -6,8 +6,12 @@ Welcome to the meetings wiki!
 
 ### 2023
 
-* [Sync meeting 2023-03-14](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-03-14)
+* [Sync meeting April 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-04-11)
+* [Sync meeting March 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-03-14)
 * [Planning meeting 2023-03-08](https://github.com/multixscale/meetings/wiki/Planning-meeting-2023-03-08)
-* [Sync meeting 2023-02-14](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-02-14)
-* [Sync meeting 2023-01-10](https://github.com/multixscale/meetings/wiki/sync-meeting-2023-01-10)
+* [Sync meeting Feb 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-02-14)
+* [Sync meeting Jan 2023](https://github.com/multixscale/meetings/wiki/sync-meeting-2023-01-10)
+
+### 2022
+
 * [Planning meeting (2022-11-21)](https://github.com/multixscale/meetings/wiki/meeting-2022-11-21-planning)
