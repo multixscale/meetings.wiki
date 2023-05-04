@@ -8,9 +8,461 @@ Snapshot of meeting notes is included below, cut-and-paste from HackMD note
 
 See end of document for [task admin info](#task-admin-info)
 
+**Current target**: v0.1 release of build-and-deploy bot,
+see https://github.com/multixscale/planning/issues/42
+
 --------------------------------------------------------------------------------------------------------
 
 # meeting notes
+
+## Tue 25 April 2023 (09:00 CEST)
+
+- MultiXscale planning
+    - https://github.com/orgs/multixscale/projects/1/views/14
+    - targets for v0.1 of bot: https://github.com/multixscale/planning/issues/42
+        - should revisit this
+
+- discussion
+    - test & development infrastructure
+        - use a different CernVM-FS infrastructure (different S0 & S1)
+        - thus we can use the same directory structure and use the exact same builds for testing
+    - access to logs
+        - has become technically more feasible with Terje's work (see https://github.com/terjekv/github-authorized-keys)
+        - could maintain a team of builders on GitHub
+        - team members have ssh access to a "log" server where log files are deposited
+        - server could just be any VM with sufficient storage
+        - instead of ssh access, maybe only scp / sftp is allowed?
+    - could Terje's work be used to let the bot run build jobs under the "account" of someone who opened a PR or someone who sent a bot command to the bot?
+        - could work on AWS, not on most NESSI instances
+    - TODOs for v0.1 release
+        - finish/merge open PRs
+        - document how to use bot
+        - create contribution policy
+        - prepare/conduct tutorial/workshop for how to use bot
+        - code cleanup (no refactoring or functional improvements such as error handling, just cleaning up code)
+        - possibly start writing deliverable (outline structure, write parts that are done)
+
+- status
+    - merged
+        - fix check for missing installations ([software-layer PR #237](https://github.com/EESSI/software-layer/pull/237))
+        - only tar up software directories for which modules were generated ([software-layer PR #239](https://github.com/EESSI/software-layer/pull/239))
+        - add bot comments in app.cfg.example ([bot PR #170](https://github.com/EESSI/eessi-bot-software-layer/pull/170))
+            - some necessary changes to follow-up on, see [bot issue #173](https://github.com/EESSI/eessi-bot-software-layer/issues/173) and [bot issue #176](https://github.com/EESSI/eessi-bot-software-layer/issues/176)
+    - ready to get merged
+        - [Kenneth] bot comments when labels are set without permission ([bot PR #171](https://github.com/EESSI/eessi-bot-software-layer/pull/171))
+            - PR was updated to implement request changes
+    - reviewed, waiting for requested changes
+        - n/a
+    - being reviewed
+        - n/a
+    - ready to get reviewed
+        - [Kenneth] support for sending commands to bot instances via PR comments ([bot PR #172](https://github.com/EESSI/eessi-bot-software-layer/pull/172))
+            - [Thomas] double check if description of PR is up-to-date
+        - some fixes for letting the job manager handle non bot jobs correctly [bot PR #177](https://github.com/EESSI/eessi-bot-software-layer/pull/177)
+        - improve `check_missing_installations.sh` [software-layer PR #244](https://github.com/EESSI/software-layer/pull/244)
+    - drafts
+        - move check result to target repo ([bot PR #174](https://github.com/EESSI/eessi-bot-software-layer/pull/174))
+            - see also [compat-layer PR #179](https://github.com/EESSI/compatibility-layer/pull/179)
+            - see also [software-layer PR #241](https://github.com/EESSI/software-layer/pull/241)
+            - want to improve interface between bot and target repos such that the bot does not do any processing of what should be added to a PR comment $\longrightarrow$ most flexible approach, anything we want to add can be added in scripts provided by a target repository
+            - plan to use this also for `bot/pre-build-analysis.sh` (see below)
+    - work-in-progress
+        - using `pr_comment_id` in `tasks/deploy.py` $\longrightarrow$ adding it to metadata uploaded to S3
+        - preparing PRs for improvements to EESSI/filesystem-layer [PR#90](https://github.com/EESSI/filesystem-layer/pull/90)
+            - comments added to PR when tarball is ingested
+            - improving performance/efficiency of ingestion
+        - `bot/pre-build-analysis.sh` runs inside a job but before the `bot/build.sh` script
+            - could provide a list of _easyconfigs_ to be built (both formatted to be added to a PR comment and as a plain list)
+            - the result could be used by a maintainer and also list could then be use
+        - capture/show progress of a bot job
+            - bot would check/use contents of a file `_bot_job.progress` to update job progress information
+            - considering to use EB hooks to update that file
+            - could be useful for large/long running jobs to provide an update of what is currently being built
+    - next
+        - `@bot get log/tmp` (difficult to manage access properly)
+            - can work with permissions just like for build/deploy? (`get_log` permission)
+            - maybe doable with Terje's work
+        - start engage with SURF on integrating testing
+        - should deploy step of bot be split from actual uploading of tarball to S3?
+            - COPY discussion from Slack
+            - best way to avoid that AWS token doesn't get leaked is make sure that bot doesn't have AWS token at all
+            - bot could copy tarball to a 'deploy' directory
+            - totally separate cron job could pick up new tarballs from 'deploy' dir, and upload them to S3 bucket for ingestion
+
+    - stalled
+        - MAYBE not necessary:`@bot enable/disable` (relatively easy?)
+            - would allow to instruct the bot to only build for a subset of targets before triggering a build (only */generic, etc.)
+            - would drop this (`bot: build` is good enough)
+            - KH: what about building for compat layer?
+                - just one `x86_64` and `aarch64` is enough? that can be dealt with a "bot: build" command instead of adding a `bot:build` label?
+                - yes, `bot: build arch:SOME_ARCHITECTURE inst:SOME_INSTANCE repo:SOME_REPOSITORY` would be enough
+- longer discussion about securing the bot environment (copied from Slack)
+    - can we work with permissions just like for build/deploy? (`get_log_permission`)
+    - How would it help to define another set of permissions? The problem seems to be to share any data produced by a bot job with the one who created the PR (who wants to get a piece of software added to EESSI). We cannot email gigabytes of data nor can we provide direct access to the bot account on a build system. What we would need is a storage space (ideally to be created by the bot on demand) where the bot can deposit such data and configure it such that the “owner” of the PR can access it. The access should be configurable by the bot eg by using the PR’s owner public SSH key stored on GH.
+    - It’s mainly about **making sure there’s no way that secrets can be leaked, like GitHub token, AWS token, etc.** It’s not easy to make 100% sure that that’s impossible, especially with `bot/build.sh` being there. So, we could restrict things so only "approved" contributors can talk to the bot.
+    - To avoid a malicious person try extracting a token while nobody is looking. That’s what "get_log" permission could help to achieve. The GBs of stuff to share: that could be dealt with by letting the bot upload stuff to an S3 bucket or so?
+    - With "get_log" permissions, we can at least control who can ask to upload build logs to a public place, which limits what a malicious person can do?
+    - In a first iteration, we can also let the bot copy the EB log to a public directory on the AWS cluster. If you don’t have an account there, tough luck. That’s very restrictive, but it’s better than not being able to get access to the log at all. And then we can explore alternatives.
+    - Maybe external contributors should not get access to any bot job data at all? It should be easy to make a contribution (prepare and open a PR), but maybe not a good idea to let anyone control the bot or obtain data of the bot? If the bot cannot build it, the contributor could get instructions on how to reproduce this on her own infrastructure - essentially using `eessi_container.sh` with write access and then building the software.
+    - `bot/build.sh` is actually relatively well secured (by transferring configuration information via `cfg/job.cfg`). What’s missing is an assessment of how a job is submitted, that is, what environment settings may leak from the bot into a job. If that can be excluded, it would be good. One more thing to check/ensure is that no credential information is stored on a shared filesystem (between nodes where the bot is running and nodes where jobs are running) plus ensuring that code running inside a bot job cannot ssh into a node where the bot is running.
+    - Even if we secure access to logs, etc. a malicious user could simply deposit credentials in the software being built and later access it when it has been made available via CernVM-FS. So, more secure way forward seems to be to fully isolate a build job from the bot (and the credentials it needs).
+    - While adding more complexity splitting the deploy step in two phases may be worth the hassle (as sketched: 1. copy tarball to directory, 2. upload by separate process). One might come up with a similar setup for the build step (1. setup job in directory, 2. submit job by separate process). Thus, only information on disk could be leaked and we can probably much better control that.
+    - We could submit the build jobs with a different account that the one running the bot... That should prevent quite a bit of stuff.
+    - So, that would mean we i) run the job manager with a different account, ii) let the job manager submit the jobs, rather than the bot itself?
+
+## Tue 11 April 2023 (09:00 CEST)
+
+- MultiXscale planning
+    - https://github.com/orgs/multixscale/projects/1/views/14
+    - targets for v0.1 of bot: https://github.com/multixscale/planning/issues/42
+        - should revisit this
+- status
+    - merged
+        - add issue comment id to metadata ([bot PR #164](https://github.com/EESSI/eessi-bot-software-layer/pull/164))
+        - add bot comments in app.cfg.example ([bot PR #170](https://github.com/EESSI/eessi-bot-software-layer/pull/170))
+            - some necessary changes to follow-up on, see [bot issue #173](https://github.com/EESSI/eessi-bot-software-layer/issues/173)
+        - restore PATHs only after last run of pip installed eb ([software-layer PR #238](https://github.com/EESSI/software-layer/pull/238))
+        - update to usage information and examples for using flag terminator ([docs PR #103](https://github.com/EESSI/docs/pull/103))
+        - Script for automated ingestion of tarballs ([filesystem-layer PR #90](https://github.com/EESSI/filesystem-layer/pull/90))
+    - ready to get merged
+        - [Kenneth] bot comments when labels are set without permission ([bot PR #171](https://github.com/EESSI/eessi-bot-software-layer/pull/171))
+            - only lacks an update of the PR with main
+        - [Kenneth] fix check for missing installations ([software-layer PR #237](https://github.com/EESSI/software-layer/pull/237))
+        - only tar up software directories for which modules were generated ([software-layer PR #239](https://github.com/EESSI/software-layer/pull/239))
+    - reviewed, waiting for requested changes
+    - being reviewed
+        - ...
+    - ready to get reviewed
+        - [Kenneth] support for sending commands to bot instances via PR comments ([bot PR #172](https://github.com/EESSI/eessi-bot-software-layer/pull/172))
+        - move check result to target repo ([bot PR #174](https://github.com/EESSI/eessi-bot-software-layer/pull/174))
+            - see also [compat-layer PR #179](https://github.com/EESSI/compatibility-layer/pull/179)
+    - drafts
+        - ...
+    - work-in-progress
+        - using `pr_comment_id` in `tasks/deploy.py` $\longrightarrow$ adding it to metadata uploaded to S3
+        - preparing PRs for improvements to EESSI/filesystem-layer [PR#90](https://github.com/EESSI/filesystem-layer/pull/90)
+            - comments added to PR when tarball is ingested
+            - improving performance/efficiency of ingestion
+    - next
+        - fix `SUCCESS`/`FAILURE` messages when building with EB v4.7.0
+            - use a `bot/check-result.sh` script, called from `scripts/bot-build.slurm` (job script run by bot)
+            - bot expects a file `_bot_jobJOB_ID.result` with `.ini` format
+              ```
+              [RESULT]
+              summary = SUCCESS | FAILURE | UNKNOWN
+              details =
+                  line 1 of details
+                  line 2 of details
+                  ...
+                  line n of details
+              artefacts =
+                  line 1 of artefacts (eg tarball)
+                  ...
+              ```
+            - other information could be `job_id`, `job_runtime`, `resource_usage`, ...
+        - `@bot rebuild` (relatively easy)
+            - bot: rebuild
+            - implemented via [bot PR #172](https://github.com/EESSI/eessi-bot-software-layer/pull/172)
+        - `@bot enable/disable` (relatively easy?)
+            - would allow to instruct the bot to only build for a subset of targets before triggering a build (only */generic, etc.)
+            - would drop this (`bot: build` is good enough)
+            - KH: what about building for compat layer?
+                - just one `x86_64` and `aarch64` is enough? that can be dealt with a "bot: build" command instead of adding a `bot:build` label?
+                - yes, `bot: build arch:SOME_ARCHITECTURE inst:SOME_INSTANCE repo:SOME_REPOSITORY` would be enough
+        - `@bot get log/tmp` (difficult to manage access properly)
+            - can work with permissions just like for build/deploy? (`get_log` permission)
+        - start engage with SURF on integrating testing
+        - should deploy step of bot be split from actual uploading of tarball to S3?
+            - best way to avoid that AWS token doesn't get leaked is make sure that bot doesn't have AWS token at all
+            - bot could copy tarball to a 'deploy' directory
+            - totally separate cron job could pick up new tarballs from 'deploy' dir, and upload them to S3 bucket for ingestion
+
+
+## Tue 28 Mar 2023 (09:00 CEST)
+
+- status
+    - merged
+        - EESSI/eessi-bot-software-layer [PR#155](https://github.com/EESSI/eessi-bot-software-layer/pull/155) bot side code for `bot/build.sh`
+        - EESSI/eessi-bot-software-layer [PR#169](https://github.com/EESSI/eessi-bot-software-layer/pull/169) bug fix, see [issue 165](https://github.com/EESSI/eessi-bot-software-layer/issues/165)
+        - EESSI/software-layer [PR#233](https://github.com/EESSI/software-layer/pull/233) `bot/build.sh`
+        - EESSI/software-layer [PR#240](https://github.com/EESSI/software-layer/pull/240) configuration file for bot instance on AWS
+    - ready to get merged?
+        - none
+    - being reviewed
+        - **[Jonas]** EESSI/eessi-bot-software-layer [PR#164](https://github.com/EESSI/eessi-bot-software-layer/pull/164) _add issue comment id to metadata_ (incl unit tests for two functions)
+    - ready to get reviewed
+        - **[Kenneth]** EESSI/docs [PR#103](https://github.com/EESSI/docs/pull/103) _update to usage information and examples for using flag terminator_ (related to [PR#233](https://github.com/EESSI/software-layer/pull/233))
+        - **[Thomas]** EESSI/eessi-bot-software-layer [PR#170](https://github.com/EESSI/eessi-bot-software-layer/pull/170) _make PR comment updates configurable via `app.cfg`_
+        - **[Kenneth]** EESSI/software-layer [PR#237](https://github.com/EESSI/software-layer/pull/237) _fix for `check_missing_installations.sh`_ (required for EB v4.7.0)
+        - **[Kenneth]** EESSI/software-layer [PR#238](https://github.com/EESSI/software-layer/pull/238) _restore PATHs only after last run of pip installed eb_ (required when building for a new architecture)
+        - **[Kenneth]** EESSI/software-layer [PR#239](https://github.com/EESSI/software-layer/pull/239) _only tar up software directories for which modules were generated_ (fixes [issue 225](https://github.com/EESSI/software-layer/issues/225), see particularly [comment in #225](https://github.com/EESSI/software-layer/issues/225#issuecomment-1473437691))
+    - drafts
+        - none
+    - work-in-progress
+        - [PR#163](https://github.com/EESSI/eessi-bot-software-layer/pull/163) _first outline of class to represent and manipulate pull request comments_
+            - to handle PR comments more efficiently (fewer GitHub API calls)
+            - can also be used to support asking bot to rebuild for a particular architecture
+        - using `pr_comment_id` in `tasks/deploy.py` $\longrightarrow$ adding it to metadata uploaded to S3
+        - preparing PRs for improvements to EESSI/filesystem-layer [PR#90](https://github.com/EESSI/filesystem-layer/pull/90)
+            - comments added to PR when tarball is ingested
+    - next
+        - fix `SUCCESS`/`FAILURE` messages when building with EB v4.7.0
+            - use a `bot/build-check.sh` script, call if from Slurm build job script used by bot;
+            - should touch a `job.success` or `job.fail` file (or a `job.result` file), that could have some info on failure;
+            - result=success
+            - msg=...
+            - job_id=12345
+            - job_time=123456s
+        - `@bot rebuild` (relatively easy)
+            - bot: rebuild
+        - `@bot enable/disable` (relatively easy?)
+            - would allow to instruct the bot to only build for a subset of targets before triggering a build (only */generic, etc.)
+        - `@bot get log/tmp` (difficult to manage access properly)
+        - start engage with SURF on integrating testing
+    - misc
+        - a lot of work using bot for NESSI and ideas for improvements
+
+- Bob's progress on compat layer 2023.03
+    - big [PR #163](https://github.com/EESSI/compatibility-layer/pull/163)
+        - has been split up into smaller PRs, see #166-#169
+        - PR #166 needs fix included in PR #167
+        - PR #163 can be synced up with `main` branch after PRs #166-#169 have been merged
+        - tasks/deploy.py in bot needs to be tweaked to strip out hardcoding for software layer
+
+
+## Thu/Fri 23/24 Mar 2023 -- MultiXscale kickoff
+- plan for bot
+    - GitHub App (bot) to automate workflow to add software to EESSI [#41](https://github.com/multixscale/planning/issues/41)
+        - M06 Minimal viable product v0.1: build-and-deploy workflow, enables contributions [#42](https://github.com/multixscale/planning/issues/42)
+        - M09 v0.5: integrate testing in workflow + improved status overview in PRs [#43](https://github.com/multixscale/planning/issues/43)
+        - M12 v1.0: stable version, incl. dashboard with overview of all bot instances [#44](https://github.com/multixscale/planning/issues/44)
+    - Set up infrastructure to build/test/deploy software in EESSI using bot [#45](https://github.com/multixscale/planning/issues/45)
+        - depends on (initial) set of supported architectures
+    - Define contribution policy + checklist of requirements for contributions [#46](https://github.com/multixscale/planning/issues/46)
+    - Document semi-automated workflow to contributed to EESSI [#47](https://github.com/multixscale/planning/issues/47)
+    - D5.1 Community contribution policy and GitHub App [#48](https://github.com/multixscale/planning/issues/48)
+
+
+## Fri 17 Mar 2023 (13:00 CET)
+
+- working on PRs, Kenneth, Thomas
+- approved EESSI/software-layer [PR#233](https://github.com/EESSI/software-layer/pull/233)
+- reviewed EESSI/eessi-bot-software-layer [PR#155](https://github.com/EESSI/eessi-bot-software-layer/pull/155)
+- other open PRs
+    - EESSI/docs [PR#103](https://github.com/EESSI/docs/pull/103)
+    - EESSI/eessi-bot-software-layer [PR#164](https://github.com/EESSI/eessi-bot-software-layer/pull/164) _add issue comment id to metadata_
+        - assigned to Jonas
+    - EESSI/software-layer [PR#237](https://github.com/EESSI/software-layer/pull/237) _fix check for missing installations_
+        - assigned to Kenneth
+    - TODO
+        - PR for fixes to create_tarball.sh script
+        - retrigger bot for a specific CPU arch with a comment
+            - `@bot please rebuild for graviton2`
+
+
+
+## Tue 14 Mar 2023 (09:00 CET)
+
+- status
+    - merged
+        - DONE EESSI/docs [PR#100](https://github.com/EESSI/docs/pull/100)
+        - DONE EESSI/software-layer [PR#232](https://github.com/EESSI/software-layer/pull/233)
+        - Added 24h default time limit ([PR #156](https://github.com/EESSI/eessi-bot-software-layer/pull/156))
+        - Fix for bug in determine_running_jobs in job_manager ([PR #153](https://github.com/EESSI/eessi-bot-software-layer/pull/153))
+        - Renamed upload_to_s3_script to tarball_upload_script ([PR #154](https://github.com/EESSI/eessi-bot-software-layer/pull/154))
+    - ready to get merged?
+        - EESSI/software-layer [PR#233](https://github.com/EESSI/software-layer/pull/233)
+        - ok after review
+        - should get tested together with https://github.com/EESSI/eessi-bot-software-layer/pull/155
+        - docs PR https://github.com/EESSI/docs/pull/103
+    - ready to get reviewed
+        - [PR#164](https://github.com/EESSI/eessi-bot-software-layer/pull/164) _add issue comment id to metadata_ (incl unit tests for two functions)
+            - to avoid many requests to GitHub REST API
+            - can be reviewed by Jonas (or Bob)
+        - [PR#103](https://github.com/EESSI/docs/pull/103) _update to usage information and examples for using flag terminator_ (related to PR#233])
+    - almost ready for review? EESSI/eessi-bot-software-layer [PR#155](https://github.com/EESSI/eessi-bot-software-layer/pull/155)
+        - should be tested in conjunction with https://github.com/EESSI/software-layer/pull/233
+    - very early draft
+        - [PR#163](https://github.com/EESSI/eessi-bot-software-layer/pull/163) _first outline of class to represent and manipulate pull request comments_
+            - to handle PR comments more efficiently (fewer GitHub API calls)
+            - can also be used to support asking bot to rebuild for a particular architecture
+    - work-in-progress
+        - Jonas is working on making text being used in comments configurable
+
+- Bob's progress on compat layer 2023.03
+    - big [PR #163](https://github.com/EESSI/compatibility-layer/pull/163)
+        - has been split up into smaller PRs, see #166-#169
+        - PR #166 needs fix included in PR #167
+        - PR #163 can be synced up with `main` branch after PRs #166-#169 have been merged
+        - tasks/deploy.py in bot needs to be tweaked to strip out hardcoding for software layer
+
+- ideas for future features
+    - Now, the “most” desired new feature by software builders seems to be the ability to rebuild a specific job.
+    - We could make the bot listen to a well-formatted comment like `@bot please rebuild for foo` ?
+    - Yes. We need to restructure the PR comments. Would have just one PR per target architecture+target repository. Maybe:
+        - Intro "Instance XYZ building for arch ARCH and repo REPO/VERSION ..."
+        - Instance config (enabled/disabled, builders, deployers, RAM, local disk, CPU cores)
+        - PR assessment (n of k easyconfigs missing, estimated)
+        - Last three states (human readable)
+        - All states (expandable, human readable), includes list of received commands
+        - Log of all updates (json, expandable), includes list of received commands
+        - Link to docs
+        - command "shell" (here is where we could add commands)
+    - We could begin making a mockup.
+    - Could be like a control center in a PR comment. Then at the top of the PR we really may only need an overview to easily see what is done, what not.
+    - Not everything maybe, and hopefully not everything in a single PR. I’ll try at least.
+    - NESSI team members also asked for the ability to cancel a job. Or get a bit more detailed status on request.
+    - From the perspective of someone maintaining the bot network, it would be nice to have an overview of running jobs, available resources (disk space, API request rate), bot instance health (running or not), health of other services (smee server, autoingest script on S0, S3 bucket server), ...
+    - Was also wondering if a script `inspect.sh --job-id JOBID` could be useful? You could run it from a working directory or supply the job id, then it would automatically launch the container with the correct parameters. It might also check if the job is still running. Maybe we want to update `eessi_container.sh` such that we can use the overlay of a build session, but with read-only access.
+
+--------------------------------------------------------------------------------------------------------
+
+## Tue 07 Mar 2023 (09:00 CET)
+- work on open PRs, Kenneth, Thomas
+- DONE EESSI/docs PR#100
+- DONE EESSI/software-layer PR#232
+- EESSI/software-layer [PR#233](https://github.com/EESSI/software-layer/pull/233)
+    - `bot/build.sh` using `eessi_container.sh`
+    - update EESSI/docs (--help) + example in using `--`
+    - address requested changes & suggestions
+- EESSI/eessi-bot-software-layer [PR#155](https://github.com/EESSI/eessi-bot-software-layer/pull/155)
+    - support for `bot/build.sh` in software layer
+    - discuss if/which tasks should be done, which could be postponed
+        - more testing should be done (while a similar version is in use for NESSI for ~2 weeks + this exact version has been tested with a few jobs ... more testing is beneficial)
+        - documentation for defining repositories needs to be added
+        - currently jobs are generated as follows:
+            - iterate over `arch_target_map` entries (a list of `linux/CPU_FAMILY/microarchitecture` (abbreviated `arch` below) to `slurm_opts` mappings)
+                - iterate over `repo_target_map[arch]` entries (repository identifiers)
+            - this results in one job for each combination of `arch`+`repo_id`
+            - should be the other way around? iterating over entries in `repo_target_map` (which already contains all combinations `arch` + `repo_id`) then just _getting_ `slurm_opts` from `arch_target_map`?
+            - if there is no matching `arch` key in `repo_target_map` or `arch_target_map` an error should be logged and the bot shall continue (currently results in a crash)
+--------------------------------------------------------------------------------------------------------
+
+## Tue 28 Feb 2023 (09:00 CET)
+
+- Thomas+Bob on vacation --> drop
+
+--------------------------------------------------------------------------------------------------------
+
+## Fri 24 Feb 2023 (13:00 CET)
+- work on open PRs, Kenneth, Thomas
+- EESSI/docs PR#100
+    - warning, not use for production
+    - [TR] read once to give ok to get it merged
+- EESSI/software-layer PR#232
+    - final polishing and testing ... almost ready to get merged
+
+
+--------------------------------------------------------------------------------------------------------
+
+## Mon 20 Feb 2023 (11:00 CET)
+- work on open PRs, Kenneth, Thomas
+
+--------------------------------------------------------------------------------------------------------
+
+## Tue 14 Feb 2023 (09:00 CET)
+
+- status/goals
+    - [Thomas]
+        - finish bot/build.sh work, install version on Saga, Fram and eX3/Fox
+            - works, however not prepared as PRs yet, suggested procedure
+                - working version of SWL in https://github.com/trz42/software-layer/blob/enhancement/improvements_to_job_env/bot/build.sh
+                    - currently used for adding software to NESSI
+                - first finish SWL [PR#227](https://github.com/EESSI/software-layer/pull/227) fixing tests for '`--access rw`'
+                - then do follow-up PR to sync with what currently runs for NESSI bot network; rework [PR#226](https://github.com/EESSI/software-layer/pull/226)
+                - do separate PR for bot/build.sh from [PR#226](https://github.com/EESSI/software-layer/pull/226)
+                    - requires `yq` to parse cfg file
+                - finally update BOT [PR#148](https://github.com/EESSI/eessi-bot-software-layer/pull/148) (may require some additional clean-up and documentation)
+                    - bot should create a cfg file to pass info to bot/build.sh script
+        - determine good first issue for Jonas
+            - [#107](https://github.com/EESSI/eessi-bot-software-layer/issues/107) rename cfg option `upload_to_s3_script`
+                - first develop unit test, see issue [#149](https://github.com/EESSI/eessi-bot-software-layer/issues/149)
+            - [#133](https://github.com/EESSI/eessi-bot-software-layer/issues/133) fix bug in determining running jobs
+                - first develop unit test, see issue [#150](https://github.com/EESSI/eessi-bot-software-layer/issues/150)
+            - [#146](https://github.com/EESSI/eessi-bot-software-layer/issues/146) submit job with default time limit
+                - first develop unit test, see issue [#151](https://github.com/EESSI/eessi-bot-software-layer/issues/151)
+        - try compat-layer PR [#163](https://github.com/EESSI/compatibility-layer/pull/163)
+            - (Thomas) no time
+            - (Bob) can trigger bot to build compat layer, fails due to bootstrap trouble (but bot part works fine)
+                - code that picks up tarball needs work (separate bot/deploy.sh script)
+                - start from https://github.com/EESSI/compatibility-layer/pull/160 and https://github.com/EESSI/gentoo-overlay/pull/84
+                - Bob will look into building new compat layer (2023.02)
+        - unplanned
+            - adding documentation for eessi_container ... plus reworking "Getting access to EESSI" & "Using EESSI" [PR#100](https://github.com/EESSI/docs/pull/100)
+                - in progress
+                - see also Bob's PR https://github.com/EESSI/docs/pull/69 + https://github.com/EESSI/docs/pull/85
+                - later also a "Contributing to EESSI" page
+                    - can use https://github.com/NorESSI/software-layer/wiki/Making-a-pull-request-to-NorESSI-software-layer as starting point
+        - misc
+            - workshop for NESSI colleagues on using the bot for building software for NESSI/EESSI
+                - see https://github.com/NorESSI/software-layer/wiki/Making-a-pull-request-to-NorESSI-software-layer
+                - hopefully activates more people to use bot which should lead to improvements
+            - idea to extend NESSI bot network to AWS cluster
+                - using new `nessibot` account
+    - [Kenneth]
+        - figure out why OpenFOAM build doesn't work (software-layer PR #195)
+        - easily retrigger individual builds from PR
+            - see also Thomas' PR #85
+        - work with Thomas to get his PRs merged
+            - bot
+                - (upcoming PR, see https://github.com/EESSI/eessi-bot-software-layer/compare/main...trz42:eessi-bot-software-layer:enhancement/bot-build-with-swl-pr216)
+            - software-layer
+                - https://github.com/EESSI/software-layer/pull/215
+                    - merged!
+                - https://github.com/EESSI/software-layer/pull/216
+                    - merged!
+                - (upcoming PR, see https://github.com/trz42/software-layer/tree/enhancement/bot-build-with-swl-216)
+                - https://github.com/EESSI/eessi-bot-software-layer/pull/85
+    - [Bob]
+        - test compat-layer PR #163 with bot using bot:build label
+
+# Fri 10 Feb 2023 (09:00 CET)
+
+- status [PR#216](https://github.com/EESSI/software-layer/pull/216)
+    - some tests for `--access rw` fail, not immediately clear why (no obvious reasons from checking VM setup: disks type and size)
+    - uncomment 2 tests, merge PR and make follow-up PR for investigating issue
+- discussed documentation for "Using EESSI", see [PR#100](https://github.com/EESSI/docs/pull/100)
+    - see suggestions for improvements in PR
+    - agreed to restructure documentation as follows (also see https://hackmd.io/4IZZuK2fSQeh2TbZCPm9iA)
+
+- EESSI pilot repository [Kenneth]
+    - keep the warning
+    - point to other pages
+- Getting access to EESSI
+    - Native installation [Kenneth]
+    - Using the EESSI container [Thomas]
+        - incl. save/resume
+- Using EESSI
+    - Setting up your environment [Thomas]
+        - source
+        - R --version
+        - module avail output (see /pilot)
+        - Useful $EESSI env vars
+    - Running EESSI demos [Kenneth]
+- Building software for EESSI (follow-up PR, not include in #100)
+    - Manual procedure (for testing)
+        - Using eb --installpath
+        - Using read/write access in build container
+    - Making a contribution to EESSI
+        - Contribution policy
+        - Workflow
+            - Overview
+            - EESSI maintainer tasks
+            - Contributor tasks
+        - Recommendations
+
+# Wed 8 Feb 2023 (09:00 CET)
+
+- goal: discuss [PR#216](https://github.com/EESSI/software-layer/pull/216)
+- TODOs:
+    - need to address requested changes
+    - need tests for parameters
+
+--------------------------------------------------------------------------------------------------------
+
+snapshot of older notes available at https://github.com/multixscale/meetings/wiki/sync-meetings-bot-T5.3
+
+--- 
 
 ## Tue 14 Feb 2023 (09:00 CET)
 
