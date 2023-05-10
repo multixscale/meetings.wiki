@@ -5,6 +5,8 @@ Welcome to the meetings wiki!
 * [Sync meetings bot (T5.3)](https://github.com/multixscale/meetings/wiki/sync-meetings-bot-T5.3)
 
 ### 2023
+
+* [Sync meeting May 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-05-09)
 * [Github project board tutorial April 2023](https://github.com/multixscale/meetings/wiki/Project-planning-with-Github-project-board---tutorial-meeting)
 * [Sync meeting April 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-04-11)
 * [Sync meeting March 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-03-14)
