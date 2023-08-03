@@ -15,6 +15,191 @@ see https://github.com/multixscale/planning/issues/42
 
 # meeting notes
 
+## Tue 1 August 2023 (13:30 CEST)
+
+- present: Thomas, Kenneth, Lara, Caspar (excused: Bob)
+- experiences with bot in recent weeks
+    - bot is working as expected
+        - some issues with FFTW for foss/2022a and foss/2022b, but that's orthogonal to the bot itself
+        - event-based aspect is very helpful, since that makes it responsive
+    - need access to bot account to figure out what went wrong
+        - build logs are copied to /mnt/shared for failing build jobs
+        - cfr. https://github.com/EESSI/software-layer/pull/302 + https://github.com/EESSI/software-layer/pull/305
+        - this worked well enough for Lara to diagnose problems, but not to reproduce the problem manually
+    - procedure to resume working directory from tarballs kept by bot not well documented
+        - only `--resume` option is documented at http://www.eessi.io/docs/getting_access/eessi_container/#resuming-a-previous-session
+    - feature request to be able to cancel build jobs
+        - cfr. https://github.com/EESSI/eessi-bot-software-layer/issues/190
+    - problems with re-installing ReFrame
+        - cfr. https://github.com/EESSI/software-layer/pull/311 + https://github.com/EESSI/software-layer/issues/312
+- problems with failing tests for OpenBLAS/FFTW/numpy due to numerical errors
+    - OpenBLAS for foss/2022b: https://github.com/EESSI/software-layer/pull/309
+- planning v0.1
+    - https://github.com/multixscale/planning/issues/42
+    - only thing left for bot implementation itself is "code polishing"
+        - single sweep across each Python file, remove commented out code, add missing docstrings, etc.
+        - real refactoring would require more tests first
+- different types of contributors
+    - maintainers: full access
+    - trusted contributors: can trigger builds, get access to build logs, etc.
+    - external contributors: can only open PRs, need help from others to trigger builds, figure out broken builds, etc.
+        - should provide an easy way to allow them to reproduce the build as done by the bot
+- proposal for contribution policy
+    - https://github.com/EESSI/docs/pull/108
+    - documented policy should be made more restrictive initially
+        - with "internal" exceptions for project members, for now
+
+## Tue 18 July 2023 (09:00 CEST)
+
+- on leave: Thomas + Kenneth + Lara => skip meeting
+
+## Tue 4 July 2023 (09:00 CEST)
+
+- present: Kenneth, Lara, Bob (excused: Thomas)
+
+- merged PRs:
+    - [PR#174](https://github.com/EESSI/eessi-bot-software-layer/pull/174) move check result to target repo (`bot/check-result.sh`)
+    - https://github.com/EESSI/eessi-bot-software-layer/pull/187
+    - https://github.com/EESSI/eessi-bot-software-layer/pull/189 + https://github.com/EESSI/software-layer/pull/275
+    - https://github.com/EESSI/software-layer/pull/278
+- docs
+    - https://www.eessi.io/docs/software_layer/adding_software
+    - https://www.eessi.io/docs/bot
+- bot/check-build.sh should not declare success on empty tarballs ([issue #294](https://github.com/EESSI/software-layer/issues/294))
+- open problems
+    - job manager crashes every now and then, just restarting should work
+        - https://github.com/EESSI/eessi-bot-software-layer/issues/142 (expired token?)
+        - https://github.com/EESSI/eessi-bot-software-layer/issues/191 (self-inflicted?)
+        - https://github.com/EESSI/eessi-bot-software-layer/issues/193 (temporary problem with GitHub?)
+    - no way to access logs when build failed
+        - bot should copy build output to shared directory
+        - bot/build.sh script should copy EasyBuild log file to working dir
+    - overload on staging PRs
+        - see also https://github.com/EESSI/eessi-bot-software-layer/issues/192
+- planning
+    - v0.1 release (https://github.com/multixscale/planning/issues/42)
+        - only contribution policy is missing
+            - must be open source software
+                - can eventually be verified automatically via SPDX license identifiers
+            - must be built with bot - no human intervention
+            - must be supported in EasyBuild release
+                - can't use --from-pr to pull in new easyconfigs
+            - only toolchains still supported in EasyBuild can be used
+                - cfr. https://docs.easybuild.io/deprecated-easyconfigs/#deprecated_easyconfigs_toolchains + future policy https://github.com/easybuilders/easybuild/issues/872
+            - should work on all CPU targets (exceptions allowed)
+                - can only exclude specific CPU targets if problem can't be fixed with reasonable effort
+            - should prefer recent software versions & toolchains
+            - should be able to test via EESSI test suite
+                - for example via --sanity-check-only
+
+## Tue 20 June 2023 (09:00 CEST)
+
+- present: Bob, Kenneth, Lara, Thomas
+
+- MultiXscale planning
+    - https://github.com/orgs/multixscale/projects/1/views/14
+    - targets for v0.1 of bot: https://github.com/multixscale/planning/issues/42
+        - should revisit this
+        - [June 13] shifted date for v0.1 to ~ September
+        - [June 20] no change
+- bot development progress
+    - merged PRs:
+        - [PR#172](https://github.com/EESSI/eessi-bot-software-layer/pull/172) bot commands (help, show_config & build)
+        - [PR#183](https://github.com/EESSI/eessi-bot-software-layer/pull/183) don't use non-existent `fatal_error` function in bot-build.slurm script
+        - [PR#185](https://github.com/EESSI/eessi-bot-software-layer/pull/185) fix for correctly handling PR comment id
+    - closed PRs:
+        - [PR#127](https://github.com/EESSI/eessi-bot-software-layer/pull/127) providing an overview of a PR's status in its description ... stalled
+        - [PR#163](https://github.com/EESSI/eessi-bot-software-layer/pull/163) first outline of class to represent and manipulate pull request comments ... stalled
+    - open PRs:
+        - [PR#174](https://github.com/EESSI/eessi-bot-software-layer/pull/174) move check result to target repo (`bot/check-result.sh`)
+            - reviewed
+            - requires https://github.com/EESSI/compatibility-layer/pull/179 for compat layer builds
+                - needs an update
+            - requires https://github.com/EESSI/software-layer/pull/241 for software layer builds
+                - reviewed
+        - (**Bob**) [PR#182](https://github.com/EESSI/eessi-bot-software-layer/pull/182) add PR comment id to metadata file uploaded to S3 ... attempt to make ingestion script running on Stratum-0 more efficient (see https://github.com/EESSI/filesystem-layer/pull/146)
+            - turned out that ingestion script may require additional changes for more efficient handling of tarballs found in S3 bucket
+                - => https://github.com/EESSI/filesystem-layer/issues/150
+            - essentially S3 bucket could be restructured as follows
+                - {bucket}/tarballs/... _directory tree containing all tarballs as of now_
+                - {bucket}/STATE/... _directory tree with identical hierarchy but only containing metadata files_
+                - STATE $\in \{new, staged, pr_opened, approved, rejected, ingested\}$
+                - ingestion script only needs to scan directories new, staged, pr_opened and approved and perform actions already defined, at the end it would move only the metadata file to a different directory (depending on the next state)
+            - maybe rather do checkout of staging repo and do local file lookups only
+            - related PR for ingestion script: https://github.com/EESSI/filesystem-layer/pull/146
+        - (**Kenneth**) [PR#181](https://github.com/EESSI/eessi-bot-software-layer/pull/181) default hardcoded comments (if no templates were defined in `app.cfg`)
+        - (**Thomas**) [PR#178](https://github.com/EESSI/eessi-bot-software-layer/pull/178) replay GitHub event locally ... clean implementation, not sure yet for what we can use it for (maybe to run some tests)
+
+- set up new S3 bucket for 2023.06: `eessi-staging-2023.06`
+    - to facilitate comparison when new ingestion procedure is implemented and used in NESSI
+    - need to update upload + ingestion scripts
+    - also need to update Lambda function that sends Slack message (`s3-staging-notifier-python`)
+
+- bot/check-result.sh being added in PR #241 is not entirely correct, see https://github.com/EESSI/software-layer/issues/266
+
+--------------------------------------------------------------------------------------------------------
+
+# meeting notes
+
+## Tue 6 June 2023 (09:00 CEST)
+
+## skipped due to sickness
+
+---------------------------------------------------------------------------------
+
+## Tue 23 May 2023 (09:00 CEST)
+
+- present: Bob, Kenneth, Lara, Thomas
+- discuss bot progress open PRs, ongoing work
+- quick discussion of SWL progress and need for follow up meeting
+- MultiXscale planning
+    - https://github.com/orgs/multixscale/projects/1/views/14
+    - targets for v0.1 of bot: https://github.com/multixscale/planning/issues/42
+        - should revisit this
+        - [May 22] added comment regarding polishing of code
+- bot development progress
+    - merged PRs:
+        - [PR#171](https://github.com/EESSI/eessi-bot-software-layer/pull/171) Bot comments when labels are set without permission
+        - [PR#177](https://github.com/EESSI/eessi-bot-software-layer/pull/177) some fixes for letting the job manager handle non bot jobs correctly
+        - [PR#179](https://github.com/EESSI/eessi-bot-software-layer/pull/179) unit tests for `determine_new_jobs()` and `determine_finished_jobs()`
+    - closed PRs:
+        - [PR#85](https://github.com/EESSI/eessi-bot-software-layer/pull/85) tool to resubmit build job locally ... outdated
+    - open PRs:
+        - (**Kenneth** review + follow-up w/ Thomas) [PR#172](https://github.com/EESSI/eessi-bot-software-layer/pull/172) support for bot commands
+            - need documentation in README.md or better document
+            - see for example https://github.com/NorESSI/software-layer/pull/110#issuecomment-1556654869
+        - [draft PR#174](https://github.com/EESSI/eessi-bot-software-layer/pull/174) move check result to target repo (`bot/check-result.sh`) ... mainly a draft because matching PRs to compat layer and software layer need some more work
+            - https://github.com/EESSI/compatibility-layer/pull/179
+            - https://github.com/EESSI/software-layer/pull/241
+            - check-result script should somehow indicate pass/fail?
+        - (**Bob** review) [PR#182](https://github.com/EESSI/eessi-bot-software-layer/pull/182) add PR comment id to metadata file uploaded to S3 ... attempt to make ingestion script running on Stratum-0 more efficient (see https://github.com/EESSI/filesystem-layer/pull/146)
+            - turned out that ingestion script may require additional changes for more efficient handling of tarballs found in S3 bucket
+                - => https://github.com/EESSI/filesystem-layer/issues/150
+            - essentially S3 bucket could be restructured as follows
+                - {bucket}/tarballs/... _directory tree containing all tarballs as of now_
+                - {bucket}/STATE/... _directory tree with identical hierarchy but only containing metadata files_
+                - STATE $\in \{new, staged, approved, rejected, ingested, unknown\}$
+                - ingestion script only needs to scan directories new, staged and approved and perform actions already defined, at the end it would move a metafile to a different directory (depending on the next state)
+            - maybe rather do checkout of staging repo and do local file lookups only
+        - (**Kenneth**) [PR#181](https://github.com/EESSI/eessi-bot-software-layer/pull/181) default hardcoded comments (if no templates were defined in `app.cfg`)
+        - (**Thomas**) [PR#178](https://github.com/EESSI/eessi-bot-software-layer/pull/178) replay GitHub event locally ... clean implementation, not sure yet for what we can use it for (maybe to run some tests)
+- SWL progress
+    - GCC/10.3.0 tool chain (see [EB foss toolchains](https://docs.easybuild.io/common-toolchains/#common_toolchains_overview_foss))
+        - `ingested` [OpenMPI/4.1.1](https://github.com/NorESSI/software-layer/pull/105)
+        - `built` [FFTW/3.3.9](https://github.com/NorESSI/software-layer/pull/109)
+        - `built` [OpenBLAS/0.3.15](https://github.com/NorESSI/software-layer/pull/110) and [OpenBLAS/0.3.15](https://github.com/NorESSI/software-layer/pull/108); the former uses PR#17 for the easyconfig, the latter uses an easyconfig added to the repo (plus it also handles the build for `GENERIC` CPU targets)
+        - _not started/depending on OpenBLAS_ FlexiBLAS/3.0.4
+        - _not started_ ScaLAPACK/2.1.0
+    - GCC/11.3.0 + GCC/12.x problems
+        - failing sanity check due to missing RPATH
+        - maybe caused by https://github.com/easybuilders/easybuild-easyblocks/pull/2921 ?
+    - hope to use EasyBuild 4.7.2 for EESSI software-layer 2023.04
+    - we need a better way to deal with open EasyBuild PRs
+
+## Tue 09 May 2023 (09:00 CEST)
+
+- present: Bob, Kenneth (Thomas in full day workshop)
+
 ## Tue 25 April 2023 (09:00 CEST)
 
 - MultiXscale planning
