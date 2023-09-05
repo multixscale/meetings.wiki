@@ -13,8 +13,8 @@
 ## Sync meeting (2023-09-05)
 
 Attending:
-- CernVM-FS: ...
-- EESSI/MultiXscale: ...
+- CernVM-FS: Jakob, Valentin, Laura
+- EESSI/MultiXscale: Kenneth, Lara, Bob
 
 ### Notes
 
