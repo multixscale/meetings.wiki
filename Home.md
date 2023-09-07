@@ -6,6 +6,7 @@ Welcome to the meetings wiki!
 
 ### 2023
 
+* [Sync meeting Aug 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-08-08)
 * [Meeting on ESPResSo test - 14 July 2023](https://github.com/multixscale/meetings/wiki/Meeting-on-ESPResSo-test-for-test-suite-(2023%E2%80%9007%E2%80%9014))
 * [Sync meeting July 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-07-11)
 * [Sync meeting (7 July 2023) with CernVM FS developers on Best Practices for CernVM FS on HPC tutorial](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-07-07-with-CernVM-FS-developers-on-Best-Practices-for-CernVM-FS-on-HPC-tutorial)
