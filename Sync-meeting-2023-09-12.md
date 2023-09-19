@@ -165,7 +165,6 @@ excused: Caspar
         - check for opportunities for present at EuroHPC Summit
         - GA meeting is interesting both before/after EuroHPC project review
     - CASTIEL2 social media plan
-        - https://docs.google.com/spreadsheets/d/1rjc4cqT2n--VvF85VkwUuKl9uf9SjZbt5aobg6NvDq0/edit#gid=0
         - MultiXscale scheduled at week of 23-27 Oct'23
         - we should prepare some social media posts by then, try and update website
         - a post on MultiXscale activity at SC23 would be interesting
