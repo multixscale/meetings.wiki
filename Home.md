@@ -6,6 +6,7 @@ Welcome to the meetings wiki!
 
 ### 2023
 
+* [Sync meeting (25 Sept 2023) with CernVM FS developers on Best Practices for CernVM FS on HPC tutorial](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-09-25-with-CernVM-FS-developers-on-Best-Practices-for-CernVM-FS-on-HPC-tutorial)
 * [Sync meeting WP1+WP5+WP6+WP7 Sept 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-09-12)
 * [Sync meeting (5 Sept 2023) with CernVM FS developers on Best Practices for CernVM FS on HPC tutorial](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-09-05-with-CernVM-FS-developers-on-Best-Practices-for-CernVM-FS-on-HPC-tutorial)
 * [Sync meeting WP1+WP5+WP6+WP7 Aug 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-08-08)
