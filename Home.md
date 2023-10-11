@@ -8,6 +8,7 @@ Welcome to the meetings wiki!
 
 * Oct'23
   * [EESSI support sync meeting 10 Oct 2023](https://github.com/multixscale/meetings/wiki/EESSI-support-2023-10-10)
+  * [Sync meeting with SURF visualization team regarding software overview and test dashboard for EESSI (2023-10-11)](https://github.com/multixscale/meetings/wiki/EESSI-SURF-visualisation-2023-10-11)
 * Sept'23
   * [Sync meeting T5.1 support portal 26 Sept 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-T5.1-support-portal-2023-09-26)
   * [Sync meeting (25 Sept 2023) with CernVM FS developers on Best Practices for CernVM FS on HPC tutorial](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-09-25-with-CernVM-FS-developers-on-Best-Practices-for-CernVM-FS-on-HPC-tutorial)
