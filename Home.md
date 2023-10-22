@@ -7,6 +7,7 @@ Welcome to the meetings wiki!
 ### 2023
 
 * Oct'23
+  * [Sync meeting WP1+WP5+WP6+WP7 Oct 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-10-10)
   * [EESSI support sync meeting 10 Oct 2023](https://github.com/multixscale/meetings/wiki/EESSI-support-2023-10-10)
   * [Sync meeting with SURF visualization team regarding software overview and test dashboard for EESSI (2023-10-11)](https://github.com/multixscale/meetings/wiki/EESSI-SURF-visualisation-2023-10-11)
 * Sept'23
