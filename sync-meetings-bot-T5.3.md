@@ -15,6 +15,259 @@ see https://github.com/multixscale/planning/issues/42
 
 # meeting notes
 
+## Thu 09 Nov 2023 (11:00 CET) - bot sync meeting
+
+- present: Pedro, Bob, Alan, Kenneth, Thomas, Lara
+- contribution policy
+    - recap
+        - purpose: enable contributions from anyone by defining objective criteria for what software can be included and how
+        - content: set of requirements that are easy to understand, easy to satisfy, easy to verify (some automatically, some manually) // some requirements may not be enforced, but we inform about our intent to do so in the future
+        - requirements:
+            - a) open source software
+            - b) built by the bot
+            - c) supported by EasyBuild release
+            - d) supported compiler toolchain
+            - e) CPU microarchitectures
+            - f) versions & toolchains
+            - g) testing
+    - personal view (TR): mostly fine, doesn't need to be perfect, but no software in EESSI/2023.06 should violate it; need it published **NOW** :smiley:
+    - things to change in current draft policy:
+        - a) open source software
+            - should be reworded to "allowed to redistribute" + strongly prefer open source software
+        - b) built by the bot
+        - c) supported by EasyBuild
+            - *an* EasyBuild release
+            - remove 2nd line
+        - d) compiler toolchain
+            - latest EasyBuild *release*
+        - e) *recent* software versions & toolchains
+            - *sufficiently* recent software versions & toolchains
+            - software versions & toolchains should be separate sections in policy
+                - e) recent software versions
+                    - We strongly prefer installing sufficiently recent software versions.
+                - f) recent toolchain generations
+                    - EESSI administrators determine which toolchains are installed. Software should be added to an existing easystack file.
+                    - Open a support request if existing toolchains are not sufficient.
+            - connection between compat layer & toolchain generations
+                - only install latest N toolchain generations in new compat layer
+                - limited overlap across compat layer versions
+        - g) CPU targets
+            - target CPU microarchitectures?
+            - "supported by the EESSI version to which the software is contributed"
+        - h) testing
+            - very loose, good enough for v0.1 of the policy
+            - should be refined to test for applications, user-facing, etc.?
+            - hard to make it stricter right now, since bot doesn't support actually testing the installations in different context
+            - should mention that tests run by EasyBuild *must* pass (with exceptions allowed + must be documented in issue)
+    - "Requirements" section should say "there may be other restrictions, on a case by case"
+    - for software.eessi.io => stick to 2022b & newer in 2023.06
+
+- release v0.1.1
+    - merge [PR #224](https://github.com/EESSI/eessi-bot-software-layer/pull/224/files)
+    - do quick test of current `develop` branch before tagging v0.1.1 release
+- D5.1
+    - started
+    - should finish a draft by ??? (latest end of next week, task internal comments, project internal review, ...)
+    - needs contribution policy
+    - would like to have v0.1.1 (bug fixes) & v0.2.0 (support for basic tests)
+- aob
+    - initial support for testing
+        - bot side is done (but untested), see https://github.com/EESSI/eessi-bot-software-layer/pull/222
+        - software layer PR needs work (missing script): https://github.com/EESSI/software-layer/pull/366
+- D5.2 (support portal)
+    - Lara is close to having a finished draft
+- D1.1 (EESSI)
+    - Bob & Pedro have a bullet list to kickstart the deliverable
+- software.eessi.io
+    - PRs to merge
+        - https://github.com/EESSI/filesystem-layer/pull/160
+            - needs to be updated with new pubkey for repo
+        - (merged) https://github.com/EESSI/filesystem-layer/pull/161
+        - https://github.com/EESSI/cvmfs-servers/pull/1
+    - (Bob) install & use new key
+        - and update PR accordingly
+    - (Bob) update Stratum-1's with new key
+    - (Thomas) update bot config @ https://github.com/EESSI/bot-configs/tree/main/mc-aws-rocky88-202310/repos
+    - get EESSI config in cvmfs-config repo (https://github.com/cvmfs-contrib/config-repo)
+    - (Thomas,Kenneth) install security updates in 2023.06 compat layer
+        - document procedure in EESSI support portal wiki?
+        - consider ingestined into subdir + doing symlink
+    - install 2023.06 software layer for software.eessi.io
+
+## Tue 24 Oct 2023 (09:00 CEST) - bot sync meeting
+
+- present: 
+- contribution policy ([docs PR #108](https://github.com/EESSI/docs/pull/108))
+    - still WIP, need to process feedback (Kenneth)
+    - give subsection number so they're easy to refer to
+- release v0.1.1
+    - bug fixes / minor improvements or additions
+        - merged PRs
+            - [#217](https://github.com/EESSI/eessi-bot-software-layer/pull/217) script to clean up tarballs of jobs given a PR number
+            - [#220](https://github.com/EESSI/eessi-bot-software-layer/pull/220) omit header in squeue output
+            - [#221](https://github.com/EESSI/eessi-bot-software-layer/pull/221) add instructions on setting Permissions for GitHub App
+        - open PRs
+            - [#224](https://github.com/EESSI/eessi-bot-software-layer/pull/224) Upgrade bot to be compatible with PyGithub v2.1.1
+                - minor code cleanup suggested by Kenneth
+- status release v0.2
+    - open PRs
+        - bot: [#222](https://github.com/EESSI/eessi-bot-software-layer/pull/222) add support to run test suite at the end of a build job
+        - software: [#366](https://github.com/EESSI/software-layer/pull/366) [WIP] add scripts to run test suite after build job has finished
+            - be careful running `--sanity-check-only`, we know it's not perfect in EasyBuild
+            - `check-test.sh` script is missing
+    - maybe do in v0.3
+        - deploy compat layer with bot?
+        - avoid that bot hardcodes anything specific to software layer, like check for success
+            - would a `bot/deploy.sh` be useful?
+- prioritized issues
+    - failing to apply PR patch should be reported in PR [issue #212](https://github.com/EESSI/eessi-bot-software-layer/issues/212)
+
+## Tue 26 Sept 2023 (09:00 CEST) - bot sync meeting
+
+- 
+
+## Tue 12 Sept 2023 (09:00 CEST) - bot sync meeting
+
+- present: Bob, Thomas, Kenneth, Richard, Alan
+- status release v0.1
+    - all code polishing PRs merged, ready to tag v0.1?
+    - Thomas will go through README, check if anything is missing (like new configuration settings)
+- goals for v0.2
+    - testing step
+    - deploy compat layer with bot?
+        - avoid that bot hardcodes anything specific to software layer, like check for success
+- new issues
+    - failing to apply PR patch should be reported in PR [issue #212](https://github.com/EESSI/eessi-bot-software-layer/issues/212)
+    - fluke download failures [issue #213](https://github.com/EESSI/eessi-bot-software-layer/issues/213)
+        - downloading sources first before building anything would already help a lot (early failure on download trouble)
+        - just using a shared dir for sources would already help, so first build job is responsible for downloading
+        - bot should provide location to a shared directory that can be used
+
+--------------------------------------------------------------------------------------------------------
+
+## Tue 29 August 2023 (09:00 CEST) - regular bot dev meeting
+
+- present: Bob, Kenneth, Caspar, Lara, Thomas
+- status release v0.1
+    - last two code polishing PRs [#208](https://github.com/EESSI/eessi-bot-software-layer/pull/208) and [#211](https://github.com/EESSI/eessi-bot-software-layer/pull/211)
+        - #208 merged by KH this morning (yeah)
+    - clean-up README.md
+        - move revised content to EESSI/docs
+        - short note about development of bot: `main` vs `develop` branches, etc.
+- next release v0.2
+    - develop under branch 'develop'
+    - support for testing (see meeting Aug 14)
+    - make deployment repository agnostic (change code so it does not analyse result of bot job but rather relies on result file produced by bot/check-build.sh)
+        - essential for building compat layer with bot
+    - merge outstanding PRs [178, 181, 182]
+        - these PRs need to be synced with `develop` branch first (once it's created after 0.1 release)
+    - provide means for upload script to  deposit tarball and metadata file under different directories (use config setting instead of hardcoding it)
+- other
+    - [SWL PR#317](https://github.com/EESSI/software-layer/pull/317)
+        - idea: make it easier to investigate build jobs + prevent mistakes/omissions caused by setting up environment manually
+        - provides `bot/inspect.sh`
+        - called with path to tarball of last run (temporary storage)
+        - could be accompanied with a bot-side script that gets a job id as parameter (side-effect: sensitive information can be removed from PR comments)
+        - if merged it would be part of every build job's working directory, hence could be called without any parameters at all
+        - for now, focus on the script
+            - if someone needs access to a job working dir for running the inspect script, someone with access to bot account can copy it
+            - later bot can be enhanced to copy working dir automatically to a specific cluster account via a bot command in PR
+        - current implementation of bot/inspect.sh script assumes that tgz is located in job working directory
+            - useful so Slurm output file is also available
+            - but makes it more complicated to share what's needed to a random contributor (without sharing "sensitive" data)
+    - add bot/README.md which describes purpose of scripts
+    - deliverable, ask Alan to set up project on Overleaf
+
+## Mon 14 August 2023 (13:00 CEST) - integrate reframe tests into build-and-deploy workflow
+
+- present: Caspar, Kenneth, Lara, Thomas
+
+```mermaid
+stateDiagram
+    direction LR
+
+    created_ws: created
+    [*] --> created_ws
+    created_ws --> invalid
+    created_ws --> valid
+    valid --> submitted
+    submitted --> running
+    build_success: succeeded to build
+    running --> build_success
+    build_failure: failed to build
+    running --> build_failure
+    invalid --> updated
+    invalid --> closed
+    updated --> valid
+    updated --> invalid
+    build_failure --> updated
+    build_failure --> closed
+    closed --> [*]
+    build_success --> build_tested
+    build_tested --> uploaded
+    uploaded --> ingest_staged
+    ingest_staged --> test_staged
+    test_staged --> approved
+    test_staged --> rejected
+    rejected --> closed
+    approved --> ingested
+    ingested --> added
+    added --> [*]
+```
+
+- when do we do testing?
+    - ...
+- what kind of testing?
+    - single node: during build-test-deploy done by bot
+    - multi node: after ingest (in a test repository)
+    - test on different host OS / different container
+- how to test?
+    - in a container
+    - native CVMFS
+- step by step
+    - start with letting bot running tests in build container (Debian as OS)
+    - can later also run tests in separate container (totally different OS, like Rocky Linux)
+    - [Thomas, Kenneth] start with supporting `test.sh` script that is run after `build.sh` and `check-build.sh` in `bot-build.slurm` job script;
+        - `test.sh` calls `test-suite.sh` in build container;
+    - then we can pull it apart, let bot run `test.sh` script in a separate job (via `bot-test.slurm` job script), potentially in different contexts (diff. OS, diff. system), ...;
+    - also `check-test.sh` script that bot uses to determine result of test(s);
+    - eventually bot should feed information into `test.sh` script that can be used to only run certain tests;
+        - tests in EESSI test suite should be tagged with software names for easy filtering;
+        - "generic" tests like `eb --sanity-check-only`;
+        - EESSI demo scripts;
+- checking whether generic build is actually generic
+    - run test in build container on older system (via QEMU?)
+- setting up the test environment
+    - writable overlay (like in build container)
+        - may be slow due to bookkeeping done by fuse-overlayfs;
+        - downside is that added software is writable, could lead to false positives in tests
+        - make overlay read-only?
+        - we can actually re-use the overlay that was created in the build step (but then we're not checking the tarball that will be ingested);
+    - other option could be to bind mount of module files + software directories
+        - more difficult, unclear if there's benefit;
+    - yet another option: could do a "local" ingest in a test CVMFS repository in the bot account, and then test with that repo;
+        - how do we keep in sync with production EESSI repo?
+        - seems slow...
+- development setup
+    - `devel` branch in bot repo to start developing;
+        - set up separate "devel" instance of the bot that can be used from software-layer PRs;
+        - work on test step here
+    - production instance of the bot runs `main` branch (latest release of the bot, soon v0.1);
+- other stuff for v0.2.x
+    - canceling build jobs?
+        - not easy to find appropriate comment to update in PR
+    - better rebuild support?
+        - short term we can just manually remove on Stratum-0 first
+    - result of deploy step is still EESSI specific in bot, should be fixed;
+        - is important for building compat layer with the bot
+- other
+    - set up environment to manually replicate a build failure that the bot hits is quite painful now
+
+## Mon 14 August 2023 (10:00 CEST)
+
+- Ideally: run tests with other container, with other OS than in build container
+    - I.e. container with different OS, create writeable overlay => extract tarball => run test 
+
 ## Tue 1 August 2023 (13:30 CEST)
 
 - present: Thomas, Kenneth, Lara, Caspar (excused: Bob)
