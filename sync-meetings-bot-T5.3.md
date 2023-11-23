@@ -15,6 +15,29 @@ see https://github.com/multixscale/planning/issues/42
 
 # meeting notes
 
+## Thu 23 Nov 2023 (13:00 CET) - bot sync meeting
+
+- present: Thomas, Kenneth, Lara, Pedro, Bob, Caspar
+- contribution policy in place \o/
+    - https://www.eessi.io/docs/adding_software/contribution_policy
+- MultiXscale deliverable
+    - WIP by Thomas, with feedback from Kenneth
+    - in very good shape, 90% done
+    - Thomas: revise document (starting Fri 24 nov noon-ish)
+    - Pedro/Bob: review afterwards-  as 3rd reviewer
+- PRs for test phase in bot
+    - assumed to be in place in MultiXscale deliverable, so should get merged ASAP
+    - [PR #222](https://github.com/EESSI/eessi-bot-software-layer/pull/222) to bot should be done (but is untested)
+        - this is the critical PR that should get merged ASAP so we have a new bot release (v0.2.0)
+        - logic was copy-paste from build phase, so should be OK
+    - [PR #366]() to software-layer is WIP
+        - only `bot/check-test.sh` script is missing
+        - 
+        - can use a dummy `bot/check-test.sh` script for now (if needed)
+- cleanup for `software.eessi.io` [PR #229](https://github.com/EESSI/eessi-bot-software-layer/pull/229)
+    - pretty trivial PR
+- next meeting: Wed 13 Dec'23, 10:00-11:00 CET
+
 ## Thu 09 Nov 2023 (11:00 CET) - bot sync meeting
 
 - present: Pedro, Bob, Alan, Kenneth, Thomas, Lara
