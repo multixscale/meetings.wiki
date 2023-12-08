@@ -76,3 +76,27 @@ Attending:
         - try these experiments both with and without EESSI?
         - can we figure out how many files were pulled in for compat layer?
             - `sudo cvmfs_talk -i pilot.eessi-hpc.org cache list`
+
+## Sync meeting (2023-09-28)
+
+Attending:
+- CernVM-FS: Laura
+- EESSI/MultiXscale: Alan, Lara, Kenneth
+
+### Notes
+
+- Laura's PR https://github.com/cvmfs/cvmfs/pull/3372
+- use cases
+    - GROMACS binary
+    - TensorFlow import
+    - (ROOT)
+- hot vs warm vs cold cache
+    - Laura's benchmark script does each run 20 times
+    - warm cache means kernel cache is cleared between runs
+    - hot cache is without clearing kernel cache
+- scenarios
+    - private Stratum-1 with and without proxy
+    - also test with repo not mounted yet (couple of seconds to let autofs kick in)
+    - GeoAPI impact
+- see Alan's script on comparing Stratum-1's @ https://github.com/EESSI/eessi-demo/pull/24
+- see also https://cvmfs.readthedocs.io/en/stable/cpt-telemetry.html
