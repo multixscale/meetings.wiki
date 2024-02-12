@@ -1,5 +1,3 @@
-# MultiXscale WP1+WP5 sync meetings
-
 ## Next meetings
 
 - Tue 13 Feb 2024
