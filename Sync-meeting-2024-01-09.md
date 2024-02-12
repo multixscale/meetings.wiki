@@ -1,10 +1,5 @@
 # MultiXscale WP1+WP5 sync meetings
 
-- Monthly, every 2nd Tuesday of the month at 10:00 CE(S)T
-- Notes of previous meetings at https://github.com/multixscale/meetings/wiki
-
----------------------------
-
 ## Next meetings
 
 - Tue 13 Feb 2024
