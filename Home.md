@@ -6,6 +6,8 @@ Welcome to the meetings wiki!
 
 ### 2023
 
+* Jan'24
+  * [Sync meeting WP1+WP5+WP6+WP7 Jan 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-01-09)
 * Dec'23
   * [Sync meeting WP1+WP5+WP6+WP7 Dec 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-12-12)
 * Nov'23
