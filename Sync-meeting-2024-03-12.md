@@ -59,7 +59,7 @@ project planning overview: https://github.com/orgs/multixscale/projects/1
         - mention our experience with EESSI support portal with GitLab
         - collaboration with software developers
         - SKA as example
-        - EESSI in pyMBE CI (see https://github.com/pm-blanco/pyMBE/pull/1)
+        - EESSI in pyMBE CI (see https://github.com/pyMBE-dev/pyMBE/pull/1)
     - Success stories (Alan)
         - slides due tomorrow (Wed 13 Mar)
 - **If you hear something interesting during the summit, drop a message in the MultiXscale Slack**
@@ -87,7 +87,7 @@ project planning overview: https://github.com/orgs/multixscale/projects/1
     - Tue 26 Mar 08:30-11:00
     - Tue 16 Apr 08:30-11:00
     - plan next 2 meetings at every meetings
-- making [pyMBE](https://github.com/pm-blanco/pyMBE) paper open access
+- making [pyMBE](https://github.com/pyMBE-dev/pyMBE) paper open access
     - ~$3,500 cost, can maybe come from MultiXscale (after amendment to grant)?
 - work by Davide on QuantumESPRESSO (QE)
     - starting to look into compiler tuning to close the gap between foss and intel installations of QE (like enabling `-ffast-math`, with test suite still passing)
