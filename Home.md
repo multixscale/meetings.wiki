@@ -4,14 +4,19 @@ Welcome to the meetings wiki!
 
 * [Sync meetings bot (T5.3)](https://github.com/multixscale/meetings/wiki/sync-meetings-bot-T5.3)
 
-### 2023
+### 2024
 
+* Apr'24
+  * [Sync meeting WP1+WP5+WP6+WP7 Mar 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-04-09)
 * Mar'24
   * [Sync meeting WP1+WP5+WP6+WP7 Mar 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-03-12)
 * Feb'24
   * [Sync meeting WP1+WP5+WP6+WP7 Feb 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-02-13)
 * Jan'24
   * [Sync meeting WP1+WP5+WP6+WP7 Jan 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-01-09)
+
+### 2023
+
 * Dec'23
   * [Sync meeting WP1+WP5+WP6+WP7 Dec 2023](https://github.com/multixscale/meetings/wiki/Sync-meeting-2023-12-12)
 * Nov'23
