@@ -6,6 +6,8 @@ Welcome to the meetings wiki!
 
 ### 2024
 
+* Okt'24:
+  * [LPC3D meeting](https://github.com/multixscale/meetings/wiki/LPC3D-meeting-(2024_10_29))
 * Sept'24:
   * [Sync meeting WP1+WP5+WP6+WP7 Sept 2024](https://github.com/multixscale/meetings/wiki/Sync-meeting-2024-09-10)
 * Aug'24:
