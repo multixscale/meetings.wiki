@@ -11,7 +11,7 @@
 
 ---------------------------
 
-## Agenda/notes 2024-10-12
+## Agenda/notes 2024-12-09
 
 attending:
 - Kenneth, Lara (UGent)
