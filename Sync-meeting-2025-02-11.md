@@ -1,0 +1,301 @@
+# MultiXscale WP1+WP5 sync meetings 
+
+- Monthly, every 2nd Tuesday of the month at 10:00 CE(S)T
+- Notes of previous meetings at https://github.com/multixscale/meetings/wiki
+
+---------------------------
+
+## Next meetings
+
+- **should we start 30min earlier to avoid overrunning?**
+    - no objections
+- Tue 11 March 2025 09:30 CET
+    - Caspar _probably_ can't make it (traveling around this time), Kenneth will chair
+- Tue 8 April 2025 09:30 CEST
+- Tue 13 May 2025 09:30 CEST
+- Tue 10 June 2025 09:30 CEST
+- Tue 8 July 2025 09:30 CEST (without Kenneth)
+    - will be rescheduled to 1 July
+
+---------------------------
+
+## Agenda/notes 2025-02-11
+
+attending: Kenneth, Lara (UGent) | Thomas, Richard (UiB) | Helena, Pedro, Susana, Nadia (HPCNow!) | Alan (UB) | Bob, Pedro (RUG) | Julián (BSC) | Neja (NIC)
+
+
+
+- Upcoming deliverables (**M30 - June 2025**):
+    - (Alan) create Overleaf projects
+        - **(20250211) Has this been done? Can we put links here?**
+            - WIP by Alan
+            - links in planning repo => looks for "Deliverable" in https://github.com/multixscale/planning/issues
+    - by next sync meeting (Tue 11 Feb): come up with outline ASAP + make sure deliverable description from Grant Agreement is covered
+        - D1.4 => RIJKSUNI (Pedro)
+            - done by Pedro => will add to Overleaf
+        - D1.5 => SURF (Caspar)
+            - TODO
+        - D5.3 => UGent (Kenneth)
+            - TODO
+        - D6.3 => NIC (Neja)
+        - once outline is there, we should sync up?
+        - **(20250211) Has this been done?**
+    - keep deliverables short => ~15 pages max.
+    - set early internal deadline to get these fully done: 1st week of June?
+        - **(20250211) We should come up with concrete timeline that takes into account events like EuroHPC Summit, EUM'25, ISC'24 + discuss outline**
+            - set outline before kickoff meeting
+            - kickoff meeting **soon**
+                - include Alan + Thomas too, next to 3 people above
+                - next couple of weeks, before next WP1+WP5 sync meeting
+                - last week of Feb
+            - then regular follow-up meetings (bi-weekly)
+        - **Maybe a short meeting with the ~~4~~ 6 horsemen mentioned above?**
+    - D1.4 Support for emerging system architectures (RIJKSUNI)
+        - Arm CPUs: in place for `aarch64/{generic,neoverse_n1,neoverse_v1}`
+        - A64FX (Deucalion): ~30% done
+        - NVIDIA Grace (JUPITER)
+        - Sapphire Rapids (Leonardo + MareNostrum5)
+        - AMD GPUs / ROCm: to start
+        - Zen4 (AMD Genoa): on par with other CPU targets
+        - Zen5 (AMD Turin): to start
+        - D1.4 should also also cover RISC-V (despite that having a separate task)
+    - D1.5 Portable test suite for shared software stack (UGent - actual: SURF)
+        - Mixin class, easier portability
+    - D5.3 Report on testing provided software (SURF - actual: UGent)
+        - Not just test suite, but also test suites run during build of software
+        - Can say something on the need for GPU build infra so that we can run GPU unit tests
+        - Integration with Ramble
+        - EESSI testsuite Dashboard
+        - **(20250211) Kenneth + Caspar will team up to get organised on D1.5 + D5.3**
+    - D6.3 Interim report on Community outreach, education and Training (NIC)
+        - assigned to Neja, to start?
+        - should ask Susana/Alan for help?
+        - should take into account contents D7.2 (already delivered)
+        - **review report mentions not enough outreach to general public**
+            - mostly focused on scientific aspect of MultiXscale?
+            - 11 Feb 2025: International Day for Womans + Girls in Science
+                - any MultiXscale partners doing activities for this?
+            - 8 March 2025: International Women's Day
+                - featuring Women working for MultiXscale
+                - Lara + Celine were selected for SC'24 women's profiles
+            - interview with Matej to explain why work done in MultiXscale is relevant to society
+                - maybe involve other people?
+            - press release was prepared for MultiXscale General Assembly
+                - wasn't really picked up
+            - (Alan) we should poke CASTIEL2 on this, ask them for help
+            - EuroHPC podcast interview (Lara + Kenneth with NCC Belgium)
+                - recording scheduled for 7 March 2025
+                - improve balance between EESSI/scientific work
+                - pull in Tilen remotely?
+            - short YouTube videos explaining what MultiXscale does?
+- WP status updates
+    - [SURF] WP1 Developing a Central Platform for Scientific Software on Emerging Exascale Technologies
+        - [UGent] T1.1 Stable (EESSI) - **finished M24 (Dec'24)**
+        - [RUG] T1.2 Extending support - **D1.4 due M30 (June'25)**
+            - Arm CPUs: in place for `aarch64/{generic,neoverse_n1,neoverse_v1}`
+                - A64FX (Deucalion): ~30% done
+                    - need to set up bot in service account (Kenneth)
+                    - see also support issues [#76](https://gitlab.com/eessi/support/-/issues/76) + [#106](https://gitlab.com/eessi/support/-/issues/106)
+            - NVIDIA Grace (JUPITER)
+                - tiger team in place (led by UiB)
+                - meeting with JSC to discuss this was held on 20250207
+                    - see notes at https://hackmd.io/Ctcr3jl7TOOqcVxqB_DqEw?view
+                    - JSC is quite keen on helping EESSI + making it available sooner rather than later (once JUPITER is up and running)
+                - Thomas is looking into setting up (personal) bot for NVIDIA Grace
+                    - see [support issue #125](https://gitlab.com/eessi/support/-/issues/125) (private issue)
+                    - WIP
+                - some work to be done to organise our army of bots
+                    - also security aspects
+                    - signing of tarballs ([support issue #122](https://gitlab.com/eessi/support/-/issues/122)) (private issue)
+                    - two levels: build + init
+            - Sapphire Rapids (Leonardo + MareNostrum5)
+                - [support issue #68](https://gitlab.com/eessi/support/-/issues/68)
+                - big push by Bob to build optimized software, but using "wrong" install path so to be redone?
+            - AMD GPUs / ROCm: to start
+                - see [planning issue #31](https://github.com/multixscale/planning/issues/31) + [support issue #71](https://gitlab.com/eessi/support/-/issues/71)
+                - No (real) progress?
+                - **(20250211) Who will lead this effort? Bob/Pedro @ RUG?**
+                - Can solicit help from JP + George @ AMD
+                    - see also [JP's talk at HPC devroom @ FOSDEM](https://fosdem.org/2025/schedule/event/fosdem-2025-5143-programming-models-with-the-rocm-compiler/)
+                - (Alan) this shouldn't get priority since work on NVIDIA GPU support isn't done yet...
+                - Bob will open PR with draft easyconfigs for ROCm to get the ball rolling
+                    - could use existing support for ROCm in Spack/Guix/Gentoo as inspiration
+            - Zen4 (AMD Genoa): on par with other CPU targets
+                - [support issue #37](https://gitlab.com/eessi/support/-/issues/37)
+                - Working on final (CI) check that compares extensions, to see if installations are really identical between all architectures
+                - Modules that print LMOD errors are now in place ([PR #841](https://github.com/EESSI/software-layer/pull/841))
+                - Archdetect fallback to zen3 on zen4 systems was removed ([PR #766](https://github.com/EESSI/software-layer/pull/766))
+            - Zen5 (AMD Turin): to start
+            - improvements in glibc for aarch64
+                - glibc 2.41 that includes this was released 20250130
+                - everything is now in place to build compat layer for new EESSI version
+                - now only waiting for EasyBuild 5.0 (do we really need/want to?)
+        - [SURF] T1.3 Test suite - D1.5 due M30 (June'25)
+            - new EESSI test suite releases: [v0.5.0 (202501023)](https://github.com/EESSI/test-suite/releases/tag/v0.5.0) + [v0.5.1 (202501030)](https://github.com/EESSI/test-suite/releases/tag/v0.5.1)
+                - Make it easier in our periodic test runs to use newer versions of the ReFrame config files. Also, default version of the test suite used will now be 'latest release', instead of manually having to update those.
+            - would be nice to get more contributors...
+                - talk at EasyBuild User Meeting + hands-on session?
+                    - (Caspar) my idea would be that at the end of the hands-on, people have written a ReFrame config & run the test suite on their local system)
+                - webinar on EESSI test suite, maybe via EPICURE?
+                    - (20250211) No progress on this, but should keep this in mind
+                - there will be a talk on Continuous Benchmarking by JSC at EUM'25
+                - also remote talk by Ramble?
+                    - (Kenneth, 20250211) no, timing doesn't work out for them
+        - [BSC] T1.4 RISC-V (due M48, D1.6)
+            - Is build bot active? Who can control it? Should all PRs try to build for this, or not?
+                - Bob is working on this, we're close
+                - BSC firewall is blocking events coming from smee.nessi.io
+                    - https can now also be used for smee.nessi.io, so this should no longer be a problem
+                    - we should set up our own smee for EESSI?
+            - should reach out to Vitamin-V project?
+                - https://vitamin-v.upc.edu
+                - Alan reached out, but not a lot of follow-up on this
+                - continuation of Vitamin-V may not be approved, which could a factor here
+        - [SURF] T1.5 Consolidation of the shared software stack (ends M48)
+            - `dev.eessi.io` (Lara, Pedro, Tilen, ...)
+                - updates?
+                - results of hands-on meeting (20250205)
+                    - recording available in MultiXscale shared drive
+                - next steps
+                    - step-by-step guide in the docs
+                        - in README of [multixscale/dev.eessi.io-lammps-plugin-obmd](https://github.com/multixscale/dev.eessi.io-lammps-plugin-obmd)
+                    - should also be done for easier case like Espresso (w/ Jean-Noël)
+            - NVIDIA GPU support:
+                - **review report mentioned that NVIDIA GPU support is not complete + "no support for multi-GPU" (in EESSI or scientific software)**
+                - GPU bot is up and running at UGent Tier-2 (Lara)
+                    - Bot is live and can be used for zen3 + A100 builds (after lot's of tries in [PR #842](https://github.com/EESSI/software-layer/pull/842))
+                    - Fixed issues in automatically determining ReFrame config from template in test step [#114](https://gitlab.com/eessi/support/-/issues/114) => We now manually define ReFrame configs upon bot deployment, already added to `bot-configs` repo and deployed on AWS / Azure / UGent build clusters
+                    - **Does anything still need to be done here?**
+                - GPU bot is WIP @ SURF (Caspar)
+                    - Caspar experimented with a bot in his local account. Succesfully tested build & deploy for Zen4+H100 (but did not actually deploy), but several change needed to `software-layer` and `bot`:
+                        - Fix for when multiple modules are configured a `load_modules` in `app.cfg`: [#908](https://github.com/EESSI/software-layer/pull/908) (open)
+                        - Fix for when `nvidia-smi` is installed, but no GPU is present [#910](https://github.com/EESSI/software-layer/pull/910) (open)
+                        - New option for bot to enable running it on systems where users are not allowed to run `scontrol release <jobid>` [#297](https://github.com/EESSI/eessi-bot-software-layer/pull/297) (by Thomas) (open)
+                        - Change to bot: set `TMPDIR` at the `bot-build.slurm` level to respect the configured `local_tmp` from `app.cfg` [#299](https://github.com/EESSI/eessi-bot-software-layer/pull/299) (merged)
+                        - TODO: fix for some more consistent use of TMPDIR
+                        - TODO: create `sitepackage` file that will be sourced by the bot, to allow e.g. changing `umask` (but also more general environment setting, like set `REFRAME_SCALE_TAGS` to e.g. `1_4_node` if you do a GPU build on a quarter node)
+                        - TODO: Changes on the `software-layer` side to accomodate [#299](https://github.com/EESSI/eessi-bot-software-layer/pull/299) and make sure this `TMPDIR` (or subdirectories of it) gets used everywhere
+                - Key results:
+                    - Fix GPU availability in EESSI container in test step [#847](https://github.com/EESSI/software-layer/pull/847)
+                - TODO from last time:
+                    - [WIP] updating the `SitePackage.lua` for proper GPU support ([see PR #798](https://github.com/EESSI/software-layer/pull/798)) => STILL waiting for review
+                        - will be required for stuff that depends on cuDNN
+                    - Deploy bot @SURF within a service account, give others permissions to build
+                    - Re-install GPU software in proper location (not in CPU-only prefix)
+                        - only applies to CUDA itself + OSU benchmarks + CUDA-samples
+                        - these cause some headaches when installing CUDA & co for newer architectures
+                    - Implement sanity check for CUDA architecture, see [support issue #92](https://gitlab.com/eessi/support/-/issues/92) and [easybuild-framework PR #4692](https://github.com/easybuilders/easybuild-framework/pull/4692) which could be a potential starting point
+    - [UGent] WP5 Building, Supporting and Maintaining a Central Shared Stack of Optimized Scientific Software Installations
+        - [SURF] T5.2 Monitoring/testing, D5.3 due M30 (June'25)
+            - Dashboard: updates?
+            - Vega agreed to make test data public. Karolina is waiting for response from their director.
+                - Caspar: still didn't hear anything... Can you go some other route to get written approval @Kenneth?
+            - maybe this can be pulled open to other sources of performance results
+                - like JUBE tests from JSC
+        - [UGent] T5.4 support/maintenance - D5.4 due M48 (Dec'26)
+            - should be a bit more proactive on getting support issues closed + follow-up on software-layer PRs
+    - [UB] WP6 Community outreach, education, and training
+        - **deliverables due: D6.3 (M30 - June'25)**
+        - HiPEAC 2025 (Alan, Lara, Eli, Helena, ...)
+            - tutorial + talks
+            - poor attendance to tutorial
+            - summary report for MultiXscale website?
+        - BSC training using Paraver (20250127)
+            - EESSI was used for hands-on with Paraver
+            - [see MultiXscale news item](https://www.multixscale.eu/2025/02/05/eessi-has-been-used-in-an-esiwace-coe-webinar-on-extrae-paraver/)
+        - Integration of EESSI into EuroHPC Federation Platform (EFP)
+            - [MultiXscale news item](https://www.multixscale.eu/2025/02/10/integration-in-the-eurohpc-federation-platform/)
+            - [EESSI blog post](https://www.eessi.io/docs/blog/2025/02/10/integration-efp/)
+        - Upcoming activities:
+            - [Lara, Kenneth, Eli] EuroHPC Summit in Krakow
+                - posted submitted
+    - [HPCNow] WP7 Dissemination, Exploitation & Communication
+        - podcast interview for EuroHPC podcast
+            - Any updates? Date planned yet?
+        - Contacted HPCwire to see if they can make an article about EESSI => Status?
+        - Susana has prepared draft press release on EESSI award
+            - Neja will upload to shared folder
+            - we should propose a quote by Anders and get it approved?
+        - T7.1 Scientific applications provisioned on demand (lead: HPCNow) (started M13, finishes M48)
+            - Pedro + Christian are attending Open OnDemand conference (GOOD)
+                - https://www.conference2025.openondemand.org/
+                - will give talk on integration of EESSI into Open OnDemand
+        - Task 7.2 - Dissemination and communication activities (lead: NIC)
+            - Updates ... ?
+            - see deliverable + GA
+            - Susana has prepared document to collect input for fleshing out info on software used in MultiXscale
+            - Neja will ping scientific partners to contribute
+            - part of EESSI could be fleshed out a bit more
+        - Task 7.3 - Sustainability (lead: NIC, started M18, due M42)
+            - Updates ... ?
+            - see deliverable + GA
+            - Giulia joined Do IT Now to work on this
+        - Task 7.4 - Industry-oriented training activities (lead: HPCNow)
+            -  Updates ... ?
+        - upcoming events
+            - EuroHPC Summit (Krakow, 18-20 March)
+            - EasyBuild User Meeting (Jülich, 25-27 March)
+                - https://easybuild.io/eum25/
+                - 3rd day will be focused on EESSI
+            - MultiXscale scientific CECAM workshop @ Ljubljana (8-11 April 2025, WP6)
+                - talk on EESSI (by Alan, in-person), would be nice to cover `dev.eessi.io` service
+                - program is work-in-progress, hopefully by end of this week
+            - EuroHPC User Day (Copenhagen, Denmark, 30 Sept-1 Oct)
+                - https://www.deic.dk/events/eurohpc-user-days-2025
+    - [NIC] WP8 (Management and Coordination)
+        - review report came in Sun 9 Feb 2025
+            - quite late, maybe due to delayed deliverables
+            - most of deliverables were accepted
+            - next steps will be discussed in Steering Committee soon (hopefully this week)
+        - Amendment
+            - status unclear...
+            - Neja will ping PO on this
+        - next General Assembly meeting
+            - Jan 2026 in Amsterdam
+        - status on quarterly reports 2024Q4
+            - deadline was last Friday 7 Feb 2025
+            - WP leads should make sure it's ready to go
+
+### Other topics
+
+- **criticism on relying on non-EU cloud resources**
+    - we should make it clear in intermediate report that we're avoiding vendor lock-in
+    - Alan reached out to EOSC EU Node, see https://open-science-cloud.ec.europa.eu/about/eosc-eu-node
+        - could be interesting to host our Stratum 1 servers?
+- review report mentions we've picked FLUENT over OpenFOAM for CFD?!
+
+
+---------------------------
+
+## Notes of previous meetings
+
+see https://github.com/multixscale/meetings/wiki
+
+----------------------------
+
+## Template for sync meeting notes
+
+TO COPY-PASTE
+
+- overview of MultiXscale planning
+    - https://github.com/orgs/multixscale/projects/1/views/1
+- WP status updates
+    - [SURF] WP1 Developing a Central Platform for Scientific Software on Emerging Exascale Technologies
+        - [UGent] T1.1 Stable (EESSI) - due M12+M24
+            - ...
+        - [RUG] T1.2 Extending support (starts M9, due M30)
+        - [SURF] T1.3 Test suite - due M12+M24
+            - ...
+        - [BSC] T1.4 RISC-V (starts M13)
+        - [SURF] T1.5 Consolidation (starts M25)
+    - [UGent] WP5 Building, Supporting and Maintaining a Central Shared Stack of Optimized Scientific Software Installations
+        - [UGent] T5.1 Support portal - due M12
+            - ...
+        - [SURF] T5.2 Monitoring/testing (starts M9)
+        - [UiB] T5.3 community contributions (bot) - due M12
+            - ...
+        - [UGent] T5.4 support/maintenance (starts M13)
+    - [UB] WP6 Community outreach, education, and training
+        - ...
+    - [HPCNow] WP7 Dissemination, Exploitation & Communication
+        - ...
