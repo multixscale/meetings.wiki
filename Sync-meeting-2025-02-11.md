@@ -270,32 +270,3 @@ attending: Kenneth, Lara (UGent) | Thomas, Richard (UiB) | Helena, Pedro, Susana
 ## Notes of previous meetings
 
 see https://github.com/multixscale/meetings/wiki
-
-----------------------------
-
-## Template for sync meeting notes
-
-TO COPY-PASTE
-
-- overview of MultiXscale planning
-    - https://github.com/orgs/multixscale/projects/1/views/1
-- WP status updates
-    - [SURF] WP1 Developing a Central Platform for Scientific Software on Emerging Exascale Technologies
-        - [UGent] T1.1 Stable (EESSI) - due M12+M24
-            - ...
-        - [RUG] T1.2 Extending support (starts M9, due M30)
-        - [SURF] T1.3 Test suite - due M12+M24
-            - ...
-        - [BSC] T1.4 RISC-V (starts M13)
-        - [SURF] T1.5 Consolidation (starts M25)
-    - [UGent] WP5 Building, Supporting and Maintaining a Central Shared Stack of Optimized Scientific Software Installations
-        - [UGent] T5.1 Support portal - due M12
-            - ...
-        - [SURF] T5.2 Monitoring/testing (starts M9)
-        - [UiB] T5.3 community contributions (bot) - due M12
-            - ...
-        - [UGent] T5.4 support/maintenance (starts M13)
-    - [UB] WP6 Community outreach, education, and training
-        - ...
-    - [HPCNow] WP7 Dissemination, Exploitation & Communication
-        - ...
