@@ -56,6 +56,7 @@ attending:
 
 - Success stories from Thomas: got a new grace-based system with slingshot interconnect. While this is not trivial to support for EESSI out of the box, they did manage to get it working through the customization capabilities of host-injections
 
+### WP status updates
 - CUDA GPU support: we are progressing nicely and things are converging
     - Alan has an open PR with CI tests that will test if all GPU software is the same accross all supported architectures
         - That currently fails, because it is _not_ the same yet (CUDA, cuDNN, GROMACS, LAMMPS, ESPResSo, some others are still failing)
@@ -79,7 +80,3 @@ attending:
 
 - Had a rehearsal for the happy hour
     - No registrations, just drop in
-
-### WP status updates
-
-- Skipped, focussed on the periodic report
