@@ -6,6 +6,8 @@ Welcome to the meetings wiki!
 
 ### 2025
 
+* Dec'25
+  * [Sync meeting on RISC-V 18 Dec'25](https://github.com/multixscale/meetings/wiki/Sync-meeting-RISC-V-2025-12-18)
 * Nov'25
   * [Sync meeting on RISC-V 14 Nov'25](https://github.com/multixscale/meetings/wiki/Sync-meeting-RISC-V-2025-11-14)
 * Oct'25
