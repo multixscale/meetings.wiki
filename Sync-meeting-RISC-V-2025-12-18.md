@@ -1,0 +1,38 @@
+attendees:
+- Bob, Caspar, Kenneth, Julian
+
+notes:
+- Status of building for `dev.eessi.io/riscv`
+  - Bob's PR merged for filesystem-layer + software-layer-scripts w.r.t. suffix for version
+  - one more will be needed for EESSI/2025.06 module
+- Julian's PR for EasyBuild framework is basically ready to go
+  - https://github.com/easybuilders/easybuild-framework/pull/5029
+  - minor change needed to sort parts of `isa` field from `/proc/cpuinfo`
+    - required for GCC 13.x
+  - need to be careful with calling `get_isa_riscv()` unconditionally, otherwise it could cause failures on other architectures/systems
+  - can still be included for EasyBuild 5.2.0
+- software for RISC-V on top of EESSI 2025.06
+  - generic builds on "premier" nodes (faster)
+  - vector builds on Banana Pi 3 boards (rvv1.0)
+    - Milk-V not really interested anymore (rvv 0.7)
+- EESSI test suite on RISC-V
+  - ReFrame config file for BSC cluster
+    - https://repo.hca.bsc.es/gitlab/epi-public/risc-v-software-development-vehicles/-/wikis/HCA-Nodes-and-Queues#commercial-risc-v-nodes
+  - low hanging fruit
+    - OSU, BLAS tests
+    - MultiXscale apps next: ESPResSo, LAMMPS, ...
+  - push results to EESSI test suite dashboard
+    - IP of login node will need to be whitelisted
+  - can crontab be installed to upload test results? (probably yes)
+  - do we want to run multi-node tests?
+    - we can try it
+  - we need a native CVMFS mount for the test suite
+    - Julian will look into this, some nodes already have it
+- Milestone 7
+  - "Compiler toolchain for RISC-V deployed in shared software stack"
+  - due June 2026
+  - we basically already achieved this
+  - focus on GCC 14 / foss 2025a now, and do LLVM for 2025b later
+  - try to have the LLVM toolchain + vector builds by Summer
+- next meeting
+  - Thu 12 Feb 2026 10:00-11:00
